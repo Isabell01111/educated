@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>EducAIDed — Interactive App Prototype</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#B5453D;
+    --primary-dark:#8C332C;
+    --primary-light:#F5E3E0;
+    --cream:#FBF6EF;
+    --bg:#F5F4F2;
+    --card:#FFFFFF;
+    --text:#201C1B;
+    --text-muted:#7A716D;
+    --border:#EDE8E2;
+    --gold:#E8A33D;
+    --green:#3FA75B;
+    --blue:#3D7EE8;
+    --purple:#8E5DC7;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+    background:#e7e4e0;
+    color:var(--text);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:28px 12px 48px;
+  }
+  .page-header{
+    text-align:center;
+    margin-bottom:18px;
+    max-width:420px;
+  }
+  .page-header .brand{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-weight:800;
+    font-size:15px;
+    letter-spacing:.2px;
+  }
+  .page-header .brand span.logo{
+    width:24px;height:24px;border-radius:7px;background:var(--primary);
+    display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:13px;
+  }
+  .page-header p{
+    font-size:12.5px;color:#767066;margin:6px 0 0;line-height:1.5;
+  }
+  .reset-btn{
+    margin-top:10px;
+    border:1px solid #d8d3cc;
+    background:#fff;
+    color:#4a453f;
+    font-size:11.5px;
+    padding:6px 12px;
+    border-radius:20px;
+    cursor:pointer;
+    font-family:inherit;
+  }
+  .reset-btn:hover{background:#f4f2ee;}
+
+  .phone{
+    position:relative;
+    width:390px;
+    height:820px;
+    background:#111;
+    border-radius:46px;
+    padding:14px;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,.45), 0 0 0 2px #000;
+  }
+  .phone-screen{
+    position:relative;
+    width:100%;
+    height:100%;
+    background:var(--bg);
+    border-radius:34px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+  }
+  .notch{
+    position:absolute;
+    top:0;left:50%;transform:translateX(-50%);
+    width:120px;height:26px;
+    background:#111;
+    border-radius:0 0 16px 16px;
+    z-index:50;
+  }
+  .status-bar{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:12px 24px 4px;
+    font-size:13px;font-weight:600;
+    flex-shrink:0;
+  }
+  .status-icons{display:flex;align-items:center;gap:4px;}
+  .home-indicator{
+    position:absolute;bottom:6px;left:50%;transform:translateX(-50%);
+    width:120px;height:4px;border-radius:3px;background:#111;opacity:.85;
+    z-index:50;
+  }
+
+  .content{
+    flex:1;
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  .content::-webkit-scrollbar{width:0;}
+
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:6px 18px 12px;
+  }
+  .topbar .back{
+    width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;
+  }
+  .topbar .title{font-size:16px;font-weight:700;}
+  .topbar .icon-btn{
+    width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;
+  }
+  .topbar .spacer{width:32px;}
+
+  /* ---------- Landing ---------- */
+  .landing{background:var(--cream);height:100%;display:flex;flex-direction:column;}
+  .landing-hero{
+    margin:14px 18px 0;
+    height:210px;
+    border-radius:20px;
+    background:linear-gradient(180deg,#FBF1EE 0%, #F0DAD5 100%);
+    position:relative;
+    overflow:hidden;
+  }
+  .landing-hero svg{position:absolute;inset:0;width:100%;height:100%;}
+  .landing-hero .hero-badge{
+    position:absolute; top:14px; left:14px; font-size:18px;
+    background:rgba(255,255,255,.9); width:38px;height:38px;border-radius:11px;
+    display:flex;align-items:center;justify-content:center; z-index:2;
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
+  }
+  .landing-body{padding:20px 22px 0;flex:1;}
+  .landing-brand{display:flex;align-items:center;gap:8px;margin-bottom:14px;}
+  .landing-brand .logo{
+    width:30px;height:30px;border-radius:9px;background:var(--primary);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;
+  }
+  .landing-brand b{font-size:17px;letter-spacing:.2px;}
+  .landing h1{font-size:26px;line-height:1.18;margin:0 0 10px;font-weight:800;}
+  .landing h1 .accent{color:var(--primary);}
+  .landing p.desc{font-size:13px;color:var(--text-muted);line-height:1.6;margin:0 0 22px;}
+  .btn{
+    display:block;width:100%;text-align:center;padding:14px;border-radius:13px;
+    font-weight:700;font-size:14.5px;border:none;cursor:pointer;font-family:inherit;
+  }
+  .btn-primary{background:var(--primary);color:#fff;}
+  .btn-primary:active{background:var(--primary-dark);}
+  .btn-outline{background:#fff;color:var(--text);border:1.5px solid #e4ded6;margin-top:10px;}
+  .landing-links{
+    margin-top:auto;
+    display:flex;justify-content:space-around;padding:16px 8px 20px;
+    border-top:1px solid #efe8de;
+  }
+  .landing-links button{
+    background:none;border:none;font-family:inherit;font-size:10.5px;color:#8a8177;
+    display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;
+  }
+  .landing-links button span.ic{font-size:16px;}
+
+  /* ---------- generic screen padding ---------- */
+  .screen-pad{padding:0 18px 24px;}
+  .section-title{font-size:20px;font-weight:800;margin:2px 0 4px;}
+  .section-sub{font-size:12.5px;color:var(--text-muted);margin:0 0 16px;line-height:1.5;}
+
+  /* ---------- Map ---------- */
+  .map-wrap{
+    background:#fff;border:1px solid var(--border);border-radius:16px;padding:14px;margin-bottom:18px;
+  }
+  .region-pin{
+    cursor:pointer;
+  }
+  .region-pin rect{transition:.15s;}
+  .region-pin text{font-family:'Inter',sans-serif;pointer-events:none;}
+  .map-caption{font-size:10.5px;color:#a39a8f;text-align:center;margin-top:6px;}
+
+  /* ---------- Packages ---------- */
+  .pkg-card{
+    background:#fff;border:1.5px solid var(--border);border-radius:16px;padding:16px;margin-bottom:14px;cursor:pointer;
+  }
+  .pkg-card.active{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary);}
+  .pkg-head{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+  .pkg-icon{
+    width:38px;height:38px;border-radius:10px;background:var(--primary-light);color:var(--primary-dark);
+    display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;
+  }
+  .pkg-name{font-size:14.5px;font-weight:700;}
+  .pkg-sub{font-size:10.5px;color:var(--text-muted);}
+  .pkg-price{font-size:12.5px;font-weight:700;color:var(--primary);margin:6px 0 8px;}
+  .pkg-list{margin:0;padding-left:0;list-style:none;}
+  .pkg-list li{font-size:11.5px;color:#5c554e;padding:3px 0 3px 18px;position:relative;}
+  .pkg-list li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:700;}
+  .pkg-select-btn{
+    margin-top:10px;width:100%;padding:10px;border-radius:10px;border:none;font-family:inherit;
+    font-weight:700;font-size:12.5px;cursor:pointer;background:#f2efe9;color:#57514a;
+  }
+  .pkg-card.active .pkg-select-btn{background:var(--primary);color:#fff;}
+
+  /* ---------- Children list ---------- */
+  .child-card{
+    display:flex;gap:12px;background:#fff;border:1px solid var(--border);border-radius:16px;
+    padding:14px;margin-bottom:12px;align-items:flex-start;
+  }
+  .avatar{
+    width:52px;height:52px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+    color:#fff;font-weight:800;font-size:18px;overflow:hidden;background:#EFE9DC;
+  }
+  .avatar svg{display:block;}
+  .child-info{flex:1;min-width:0;}
+  .child-name-row{display:flex;justify-content:space-between;align-items:center;}
+  .child-name{font-weight:700;font-size:14.5px;}
+  .heart{font-size:15px;color:#d9d2c8;}
+  .child-meta{font-size:11px;color:var(--text-muted);margin:2px 0 6px;}
+  .need-tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:9px;}
+  .need-tag{
+    font-size:9.5px;background:#f4f1ec;color:#736c63;padding:3px 8px;border-radius:10px;font-weight:600;
+  }
+  .sponsor-btn{
+    width:100%;padding:9px;border-radius:9px;border:none;background:var(--primary);color:#fff;
+    font-weight:700;font-size:12px;cursor:pointer;font-family:inherit;
+  }
+  .privacy-note{
+    display:flex;gap:8px;background:#F1EEE8;border-radius:12px;padding:12px;font-size:10.5px;
+    color:#6f685f;line-height:1.5;margin-top:6px;
+  }
+
+  /* ---------- Sponsor confirm / success ---------- */
+  .confirm-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:18px;text-align:center;}
+  .confirm-card .avatar{margin:0 auto 12px;width:70px;height:70px;font-size:24px;}
+  .pay-row{
+    display:flex;justify-content:space-between;align-items:center;padding:12px 4px;border-bottom:1px solid var(--border);
+    font-size:12.5px;
+  }
+  .pay-methods{margin:16px 0;}
+  .pay-method{
+    display:flex;align-items:center;gap:10px;border:1.5px solid var(--border);border-radius:12px;
+    padding:12px;margin-bottom:9px;cursor:pointer;font-size:12.5px;font-weight:600;
+  }
+  .pay-method.active{border-color:var(--primary);background:var(--primary-light);}
+  .pay-method .dot{width:16px;height:16px;border-radius:50%;border:2px solid #d8d3cc;flex-shrink:0;}
+  .pay-method.active .dot{border-color:var(--primary);background:radial-gradient(var(--primary) 0 40%,transparent 42%);}
+
+  .success-wrap{display:flex;flex-direction:column;align-items:center;text-align:center;padding:50px 26px 20px;}
+  .success-check{
+    width:76px;height:76px;border-radius:50%;background:#F7E9E7;color:var(--primary);
+    display:flex;align-items:center;justify-content:center;font-size:36px;
+  }
+  .success-wrap h2{font-size:19px;margin:0 0 8px;}
+  .success-wrap p{font-size:12.5px;color:var(--text-muted);line-height:1.6;margin:0 0 22px;}
+  .impact-box{
+    background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px 16px;font-size:12px;
+    color:#5c554e;margin-bottom:24px;width:100%;
+  }
+
+  /* ---------- Dashboard (My Sponsored Child) ---------- */
+  .dash-header{
+    background:#fff;border-bottom:1px solid var(--border);padding:16px 18px 0;
+  }
+  .dash-child-row{display:flex;gap:12px;align-items:center;margin-bottom:14px;}
+  .dash-child-row .avatar{width:56px;height:56px;font-size:20px;}
+  .dash-child-name{font-size:16px;font-weight:800;}
+  .dash-child-meta{font-size:11.5px;color:var(--text-muted);}
+  .badge-since{
+    display:inline-block;margin-top:4px;font-size:9.5px;background:var(--primary-light);color:var(--primary-dark);
+    padding:2px 8px;border-radius:8px;font-weight:700;
+  }
+  .tabs{display:flex;gap:18px;padding:0 2px;}
+  .tab{
+    font-size:12px;font-weight:600;color:#a39a8f;padding-bottom:10px;cursor:pointer;border-bottom:2px solid transparent;
+  }
+  .tab.active{color:var(--primary);border-color:var(--primary);}
+
+  .subject-row{display:flex;align-items:center;gap:10px;margin-bottom:11px;}
+  .subject-name{width:78px;font-size:11.5px;color:#5c554e;font-weight:600;flex-shrink:0;}
+  .subject-bar{flex:1;height:7px;border-radius:4px;background:#eee9e1;overflow:hidden;}
+  .subject-bar-fill{height:100%;border-radius:4px;background:var(--primary);}
+  .subject-grade{width:26px;text-align:right;font-size:11.5px;font-weight:700;color:var(--text);}
+
+  .stat-circles{display:flex;gap:14px;margin:18px 0;}
+  .circle-stat{
+    flex:1;background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px 10px;text-align:center;
+  }
+  .ring{
+    width:64px;height:64px;border-radius:50%;margin:0 auto 8px;
+    display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;
+  }
+  .ring-label{font-size:10.5px;color:var(--text-muted);font-weight:600;}
+
+  .quote-box{
+    background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px 16px;font-size:12px;
+    color:#5c554e;line-height:1.6;font-style:italic;margin-bottom:16px;position:relative;
+  }
+  .quote-box::before{content:"“";font-size:34px;color:var(--primary-light);position:absolute;top:-4px;left:10px;font-style:normal;}
+  .quote-label{font-size:10px;font-weight:700;color:var(--text-muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.4px;}
+
+  .badge-row{display:flex;gap:10px;flex-wrap:wrap;}
+  .ach-badge{
+    background:#fff;border:1px solid var(--border);border-radius:12px;padding:10px 8px;text-align:center;width:76px;
+  }
+  .ach-badge .em{font-size:20px;display:block;margin-bottom:4px;}
+  .ach-badge span{font-size:9px;font-weight:700;color:#5c554e;line-height:1.3;display:block;}
+
+  /* ---------- Donations ---------- */
+  .total-card{
+    background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+    border-radius:18px;padding:20px;color:#fff;margin-bottom:16px;position:relative;overflow:hidden;
+  }
+  .total-card::after{content:"❤";position:absolute;right:14px;bottom:6px;font-size:56px;opacity:.15;}
+  .total-card .lbl{font-size:11px;opacity:.85;}
+  .total-card .amt{font-size:30px;font-weight:800;margin:2px 0 4px;}
+  .total-card .thanks{font-size:11.5px;opacity:.9;}
+
+  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px;}
+  .stat-box{background:#fff;border:1px solid var(--border);border-radius:13px;padding:12px;}
+  .stat-box .lbl{font-size:10px;color:var(--text-muted);font-weight:600;margin-bottom:4px;}
+  .stat-box .val{font-size:15px;font-weight:800;}
+
+  .hist-row{
+    display:flex;justify-content:space-between;align-items:center;padding:11px 2px;border-bottom:1px solid var(--border);
+  }
+  .hist-left{display:flex;gap:10px;align-items:center;}
+  .hist-ic{width:32px;height:32px;border-radius:9px;background:#f4f1ec;display:flex;align-items:center;justify-content:center;font-size:14px;}
+  .hist-date{font-size:12px;font-weight:600;}
+  .hist-method{font-size:10.5px;color:var(--text-muted);}
+  .hist-amt{font-size:12.5px;font-weight:700;color:var(--green);}
+
+  .impact-list{margin-top:16px;background:#fff;border:1px solid var(--border);border-radius:14px;padding:6px 14px;}
+  .impact-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);font-size:12px;}
+  .impact-row:last-child{border-bottom:none;}
+
+  /* ---------- Profile ---------- */
+  .profile-head{text-align:center;padding:26px 18px 20px;}
+  .profile-avatar{
+    width:78px;height:78px;border-radius:50%;background:var(--primary);color:#fff;font-weight:800;font-size:26px;
+    display:flex;align-items:center;justify-content:center;margin:0 auto 12px;
+  }
+  .profile-head h3{margin:0 0 2px;font-size:17px;}
+  .profile-head p{margin:0;font-size:11.5px;color:var(--text-muted);}
+  .menu-item{
+    display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--border);
+    border-radius:13px;padding:14px 15px;margin-bottom:10px;cursor:pointer;font-size:13px;font-weight:600;
+  }
+  .menu-item .left{display:flex;align-items:center;gap:10px;}
+  .menu-item .em{font-size:16px;}
+  .menu-item .chev{color:#c4bcb1;}
+
+  /* ---------- Info pages ---------- */
+  .flow-step{display:flex;flex-direction:column;align-items:center;margin-bottom:2px;}
+  .flow-ic{
+    width:54px;height:54px;border-radius:16px;background:#fff;border:1.5px solid var(--border);
+    display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:6px;
+  }
+  .flow-label{font-size:12px;font-weight:700;}
+  .flow-arrow{font-size:16px;color:#c4bcb1;margin:4px 0;}
+
+  .partner-group{margin-bottom:18px;}
+  .partner-group h4{font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--text-muted);margin:0 0 10px;}
+  .partner-chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .partner-chip{background:#fff;border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-size:11.5px;font-weight:600;}
+
+  .fund-bar{height:16px;border-radius:8px;background:#eee9e1;display:flex;overflow:hidden;margin:14px 0 16px;}
+  .fund-legend{display:flex;flex-direction:column;gap:9px;}
+  .fund-legend-row{display:flex;align-items:center;justify-content:space-between;font-size:12px;}
+  .fund-legend-row .left{display:flex;align-items:center;gap:8px;}
+  .fund-dot{width:10px;height:10px;border-radius:3px;}
+
+  .priv-row{display:flex;gap:10px;margin-bottom:14px;}
+  .priv-row .em{font-size:18px;flex-shrink:0;}
+  .priv-row p{margin:0;font-size:12px;color:#5c554e;line-height:1.55;}
+
+  /* ---------- Bottom nav ---------- */
+  .bottom-nav{
+    display:flex;border-top:1px solid var(--border);background:#fff;padding:8px 6px 4px;flex-shrink:0;
+  }
+  .nav-item{
+    flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;
+    color:#b6ada2;font-size:9.5px;font-weight:700;padding:4px 0;
+  }
+  .nav-item .em{font-size:18px;}
+  .nav-item.active{color:var(--primary);}
+
+  .hidden{display:none !important;}
+</style>
+</head>
+<body>
+
+  <div class="page-header">
+    <div class="brand"><span class="logo">E</span> EducAIDed — Interactive Prototype</div>
+    <p>Click through the app exactly as a donor would: choose a region, pick a sponsorship package, sponsor a child, and watch the dashboard come to life.</p>
+    <button class="reset-btn" onclick="App.restart()">↺ Restart demo</button>
+  </div>
+
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="phone-screen">
+      <div class="status-bar">
+        <span>9:41</span>
+        <span class="status-icons">●●● 5G 🔋</span>
+      </div>
+      <div class="content" id="content"></div>
+      <div class="bottom-nav" id="bottomNav"></div>
+    </div>
+    <div class="home-indicator"></div>
+  </div>
+
+<script>
+/* ===================== DATA ===================== */
+const REGIONS = [
+  {id:'rangpur', name:'Rangpur', count:32, x:30, y:20, w:80, h:46},
+  {id:'sylhet', name:'Sylhet', count:24, x:200, y:40, w:80, h:46},
+  {id:'rajshahi', name:'Rajshahi', count:28, x:20, y:90, w:80, h:46},
+  {id:'dhaka', name:'Dhaka', count:106, x:120, y:110, w:90, h:52},
+  {id:'khulna', name:'Khulna', count:41, x:30, y:180, w:80, h:46},
+  {id:'chattogram', name:'Chattogram', count:67, x:220, y:150, w:86, h:70},
+];
+
+const PACKAGES = [
+  {id:'basis', name:'Basic Support', sub:'Basisförderung', price:'€40 – 80 / year', icon:'🎒',
+   items:['School materials','Books & stationery','School uniform (partial)','Basic learning supplies']},
+  {id:'bildung', name:'Education Support', sub:'Bildungsförderung', price:'€70 – 300 / year', icon:'📘',
+   items:['Everything in Basic Support','School fees','Learning materials & tutoring','Digital learning opportunities']},
+  {id:'familie', name:'Family Support', sub:'Familienunterstützung', price:'€250 – 600 / year', icon:'👪',
+   items:['Everything in Education Support','Food support for the family','Income support for parents','Healthcare & emergency aid']},
+];
+
+const CHILDREN = [
+  {id:'amina', name:'Amina', age:9, region:'Dhaka Division', grade:3, needs:['Education','School materials'],
+   color:'#E8A33D', initial:'A', since:'Jan 2024',
+   subjects:[{n:'Mathematics',g:'A',p:92},{n:'English',g:'B+',p:85},{n:'Bengali',g:'A-',p:90},{n:'Science',g:'A-',p:88}],
+   attendance:96, progress:90,
+   feedback:'Amina has shown great improvement in her studies. She is attentive, participates actively in class and completes her assignments on time.',
+   achievements:[{em:'🌟',t:'Good Attendance'},{em:'🙋',t:'Active Participant'},{em:'📖',t:'Reading Improvement'}],
+   bio:'Amina dreams of becoming a teacher one day, so she can help other children in her village learn to read.'},
+  {id:'rafi', name:'Rafi', age:10, region:'Chattogram Division', grade:4, needs:['Education','School fees'],
+   color:'#3D7EE8', initial:'R', since:'Mar 2024',
+   subjects:[{n:'Mathematics',g:'B+',p:84},{n:'English',g:'B',p:78},{n:'Bengali',g:'A',p:93},{n:'Science',g:'B+',p:82}],
+   attendance:91, progress:83,
+   feedback:'Rafi is a curious and hard-working student who enjoys science experiments and helping his classmates.',
+   achievements:[{em:'📈',t:'Most Improved'},{em:'🤝',t:'Team Player'}],
+   bio:'Rafi wants to become an engineer and build bridges for his community.'},
+  {id:'mitu', name:'Mitu', age:8, region:'Khulna Division', grade:2, needs:['School materials','Uniform'],
+   color:'#8E5DC7', initial:'M', since:'Jun 2024',
+   subjects:[{n:'Mathematics',g:'B',p:76},{n:'English',g:'B-',p:72},{n:'Bengali',g:'B+',p:80},{n:'Science',g:'B',p:75}],
+   attendance:88, progress:78,
+   feedback:'Mitu is settling in well and growing more confident every week. Her attendance has improved significantly since joining the programme.',
+   achievements:[{em:'✨',t:'New Star'},{em:'🌟',t:'Good Attendance'}],
+   bio:'Mitu loves drawing and hopes to become an artist and art teacher.'},
+];
+
+const BASE_HISTORY = [
+  {date:'May 15, 2024', method:'Bank Transfer', em:'🏦', amt:25},
+  {date:'Apr 15, 2024', method:'Credit Card', em:'💳', amt:25},
+  {date:'Mar 15, 2024', method:'PayPal', em:'🅿️', amt:25},
+  {date:'Feb 15, 2024', method:'Bank Transfer', em:'🏦', amt:25},
+  {date:'Jan 15, 2024', method:'Credit Card', em:'💳', amt:25},
+];
+
+const PARTNERS = {
+  'Corporate Sponsors':['Google.org','Salesforce','H&M Group','Netz','PVH','Inditex','Lenovo'],
+  'Foundations & Development Banks':['Deutsche Bank Stiftung','World Bank','Asian Development Bank','Mastercard Foundation','Open Society Foundation','The Asia Foundation','Education Above All'],
+  'Local Partners in Bangladesh':['Ministry of Primary & Mass Education','BRAC','Grameen Bank','NGO Affairs Bureau','Department of Social Services'],
+};
+
+const FUND_ALLOCATION = [
+  {label:'Direct child sponsorship', pct:74, color:'#B5453D'},
+  {label:'School materials & infrastructure', pct:12, color:'#E8A33D'},
+  {label:'Local partner programmes', pct:8, color:'#3D7EE8'},
+  {label:'App & operations', pct:6, color:'#8E5DC7'},
+];
+
+/* ===================== ILLUSTRATIONS ===================== */
+function heroIllustration(){
+  return `
+  <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="344" cy="46" r="28" fill="#F5CB6B" opacity=".9"/>
+    <ellipse cx="80" cy="46" rx="30" ry="15" fill="#fff" opacity=".55"/>
+    <ellipse cx="104" cy="40" rx="22" ry="12" fill="#fff" opacity=".55"/>
+    <path d="M0,150 Q100,120 200,148 T400,132 L400,220 L0,220 Z" fill="#BFDCC7"/>
+    <path d="M0,178 Q120,152 240,175 T400,162 L400,220 L0,220 Z" fill="#9FC9AC"/>
+    <g opacity=".9">
+      <rect x="30" y="112" width="66" height="48" fill="#F5F0E6"/>
+      <path d="M24 112 L63 88 L102 112 Z" fill="#8C332C"/>
+      <rect x="55" y="130" width="16" height="30" fill="#B5453D"/>
+      <rect x="38" y="120" width="10" height="10" fill="#F0DAD5"/>
+      <rect x="78" y="120" width="10" height="10" fill="#F0DAD5"/>
+      <line x1="63" y1="88" x2="63" y2="70" stroke="#8C332C" stroke-width="2"/>
+      <path d="M63 70 L80 76 L63 82 Z" fill="#E8A33D"/>
+    </g>
+    <g>
+      <ellipse cx="292" cy="176" rx="16" ry="6" fill="#8FBE9E" opacity=".6"/>
+      <rect x="286" y="140" width="8" height="36" rx="3" fill="#8A6A4A"/>
+      <circle cx="284" cy="132" r="17" fill="#7CAE8B"/>
+      <circle cx="300" cy="128" r="14" fill="#8FBE9E"/>
+      <circle cx="290" cy="118" r="13" fill="#9FC9AC"/>
+    </g>
+    <g>
+      <path d="M150 205 Q175 190 200 200 Q225 190 250 205 L250 212 Q200 224 150 212 Z" fill="#3B5D74"/>
+      <path d="M172 168 Q150 176 156 191 L173 191 Z" fill="#E8A33D"/>
+      <path d="M228 168 Q250 176 244 191 L227 191 Z" fill="#E8A33D"/>
+      <rect x="172" y="150" width="56" height="54" rx="18" fill="#E8A33D"/>
+      <path d="M172 189 L200 180 L200 201 L172 209 Z" fill="#fff" stroke="#e3ddd2"/>
+      <path d="M228 189 L200 180 L200 201 L228 209 Z" fill="#fff" stroke="#e3ddd2"/>
+      <line x1="200" y1="180" x2="200" y2="201" stroke="#e3ddd2"/>
+      <circle cx="200" cy="128" r="24" fill="#E8B98A"/>
+      <path d="M176 124 Q174 98 200 98 Q226 98 224 124 Q222 106 200 106 Q178 106 176 124 Z" fill="#3B2E27"/>
+      <circle cx="192" cy="129" r="2.3" fill="#2b2b2b"/>
+      <circle cx="208" cy="129" r="2.3" fill="#2b2b2b"/>
+      <path d="M190 137 Q200 142 210 137" stroke="#2b2b2b" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </g>
+  </svg>`;
+}
+
+function avatarSVG(childId){
+  const face = `<circle cx="32" cy="30" r="17" fill="#F0C29C"/>
+    <circle cx="26" cy="29" r="1.9" fill="#2b2b2b"/><circle cx="38" cy="29" r="1.9" fill="#2b2b2b"/>
+    <path d="M25 36 Q32 41 39 36" stroke="#2b2b2b" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
+  let bg='#EFE9DC', hair='', shirt='';
+  if(childId==='amina'){
+    bg='#FBF0E3';
+    hair = `<path d="M9 30 Q9 4 32 4 Q55 4 55 30 L55 44 Q44 26 32 26 Q20 26 9 44 Z" fill="#D98C4A"/>`;
+    shirt = `<path d="M4 64 L4 47 Q32 32 60 47 L60 64 Z" fill="#D98C4A"/>`;
+  } else if(childId==='rafi'){
+    bg='#E9F1EC';
+    hair = `<path d="M12 27 Q12 6 32 6 Q52 6 52 27 Q52 15 32 15 Q12 15 12 27 Z" fill="#2E2620"/>`;
+    shirt = `<path d="M6 64 L6 48 Q32 36 58 48 L58 64 Z" fill="#3D7EE8"/>`;
+  } else {
+    bg='#F3EEF8';
+    hair = `<path d="M13 27 Q13 6 32 6 Q51 6 51 27 Z" fill="#2E2620"/><circle cx="10" cy="33" r="7" fill="#2E2620"/><circle cx="54" cy="33" r="7" fill="#2E2620"/>`;
+    shirt = `<path d="M4 64 L4 48 Q32 36 60 48 L60 64 Z" fill="#8E5DC7"/>`;
+  }
+  return `<svg viewBox="0 0 64 64" width="100%" height="100%">
+    <rect width="64" height="64" fill="${bg}"/>
+    ${shirt}${face}${hair}
+  </svg>`;
+}
+
+function successIllustration(){
+  const dots = [
+    [40,30,'#E8A33D'],[70,18,'#B5453D'],[110,34,'#3D7EE8'],[150,16,'#8E5DC7'],
+    [180,36,'#E8A33D'],[26,52,'#3D7EE8'],[196,54,'#B5453D'],[64,10,'#8E5DC7'],
+  ];
+  const shapes = dots.map(([x,y,c],i)=> i%2===0
+    ? `<circle cx="${x}" cy="${y}" r="4" fill="${c}"/>`
+    : `<rect x="${x}" y="${y}" width="7" height="7" rx="1.5" fill="${c}" transform="rotate(20 ${x} ${y})"/>`
+  ).join('');
+  return `<svg viewBox="0 0 220 70" style="position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:220px;">${shapes}</svg>`;
+}
+
+function emptyStateIllustration(){
+  return `
+  <svg viewBox="0 0 160 120" width="150" style="margin:0 auto;display:block;">
+    <ellipse cx="80" cy="104" rx="54" ry="8" fill="var(--primary-light)"/>
+    <path d="M40 40 L120 40 L112 92 L48 92 Z" fill="#fff" stroke="#e4ded4" stroke-width="2"/>
+    <line x1="80" y1="40" x2="80" y2="92" stroke="#e4ded4" stroke-width="2"/>
+    <path d="M40 40 Q80 24 120 40" fill="none" stroke="#e4ded4" stroke-width="2"/>
+    <path d="M50 55 h20 M50 65 h18 M50 75 h16" stroke="#EAE4D8" stroke-width="3" stroke-linecap="round"/>
+    <path d="M90 55 h20 M92 65 h18 M92 75 h16" stroke="#EAE4D8" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="118" cy="30" r="16" fill="var(--primary-light)"/>
+    <path d="M111 30 l5 5 l9 -10" stroke="var(--primary)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>`;
+}
+
+/* ===================== STATE ===================== */
+const state = {
+  screen:'landing',
+  prevScreen:'landing',
+  selectedRegion:'dhaka',
+  selectedPackage:null,
+  pendingChild:null,
+  payMethod:'card',
+  sponsoredIds:[],
+  history:[...BASE_HISTORY],
+  activeDashChild:null,
+  dashTab:'Overview',
+  infoFrom:'profile',
+};
+
+function go(screen){
+  state.prevScreen = state.screen;
+  state.screen = screen;
+  render();
+  document.getElementById('content').scrollTop = 0;
+}
+
+/* ===================== RENDER ROUTER ===================== */
+function render(){
+  const c = document.getElementById('content');
+  const nav = document.getElementById('bottomNav');
+  const mainScreens = ['childrenList','sponsoredChild','donations','profile'];
+  if(mainScreens.includes(state.screen)){
+    nav.classList.remove('hidden');
+    renderNav();
+  } else {
+    nav.classList.add('hidden');
+  }
+
+  switch(state.screen){
+    case 'landing': c.innerHTML = tplLanding(); break;
+    case 'chooseCause': c.innerHTML = tplChooseCause(); break;
+    case 'choosePackage': c.innerHTML = tplChoosePackage(); break;
+    case 'childrenList': c.innerHTML = tplChildrenList(); break;
+    case 'sponsorConfirm': c.innerHTML = tplSponsorConfirm(); break;
+    case 'success': c.innerHTML = tplSuccess(); break;
+    case 'sponsoredChild': c.innerHTML = tplSponsoredChild(); break;
+    case 'donations': c.innerHTML = tplDonations(); break;
+    case 'profile': c.innerHTML = tplProfile(); break;
+    case 'howItWorks': c.innerHTML = tplHowItWorks(); break;
+    case 'partners': c.innerHTML = tplPartners(); break;
+    case 'transparency': c.innerHTML = tplTransparency(); break;
+    case 'privacy': c.innerHTML = tplPrivacy(); break;
+  }
+}
+
+function renderNav(){
+  const nav = document.getElementById('bottomNav');
+  const items = [
+    {id:'home', em:'🏠', label:'Home'},
+    {id:'children', em:'🧒', label:'Children'},
+    {id:'donations', em:'❤️', label:'Donations'},
+    {id:'profile', em:'👤', label:'Profile'},
+  ];
+  const activeMap = {childrenList:'children', sponsoredChild:'home', donations:'donations', profile:'profile'};
+  const activeId = activeMap[state.screen];
+  nav.innerHTML = items.map(it=>`
+    <div class="nav-item ${it.id===activeId?'active':''}" onclick="App.navTap('${it.id}')">
+      <span class="em">${it.em}</span>${it.label}
+    </div>`).join('');
+}
+
+/* ===================== TEMPLATES ===================== */
+function tplLanding(){
+  return `
+  <div class="landing">
+    <div class="landing-hero">${heroIllustration()}<span class="hero-badge">📖</span></div>
+    <div class="landing-body">
+      <div class="landing-brand"><span class="logo">E</span><b>EducAIDed</b></div>
+      <h1>One App.<br>One Child.<br><span class="accent">A Better Future.</span></h1>
+      <p class="desc">Help children escape child labour through education. Every sponsorship creates lasting opportunities.</p>
+      <button class="btn btn-primary" onclick="App.startSponsoring()">❤ Start Sponsoring</button>
+      <button class="btn btn-outline" onclick="App.info('howItWorks','landing')">Learn More</button>
+    </div>
+    <div class="landing-links">
+      <button onclick="App.info('howItWorks','landing')"><span class="em">ℹ️</span>How it works</button>
+      <button onclick="App.info('partners','landing')"><span class="em">🤝</span>Our Partners</button>
+      <button onclick="App.info('transparency','landing')"><span class="em">📊</span>Transparency</button>
+      <button onclick="App.info('privacy','landing')"><span class="em">🔒</span>Privacy</button>
+    </div>
+  </div>`;
+}
+
+function tplChooseCause(){
+  const regionPins = REGIONS.map(r=>{
+    const active = r.id===state.selectedRegion;
+    return `
+    <g class="region-pin" onclick="App.selectRegion('${r.id}')">
+      <rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="10"
+        fill="${active?'#B5453D':'#F4EFE7'}" stroke="${active?'#8C332C':'#e4ded4'}" stroke-width="1.5"/>
+      <text x="${r.x+r.w/2}" y="${r.y+r.h/2-4}" text-anchor="middle" font-size="11" font-weight="700"
+        fill="${active?'#fff':'#3a352f'}">${r.name}</text>
+      <text x="${r.x+r.w/2}" y="${r.y+r.h/2+12}" text-anchor="middle" font-size="9.5"
+        fill="${active?'#f6ddd8':'#8a8177'}">${r.count} children</text>
+    </g>`;
+  }).join('');
+
+  return `
+  <div class="topbar">
+    <div class="back" onclick="go('landing')">←</div>
+    <div class="title">Choose Your Cause</div>
+    <div class="icon-btn" onclick="alert('Region data reflects children currently registered and awaiting sponsorship in each division of Bangladesh.')">ⓘ</div>
+  </div>
+  <div class="screen-pad">
+    <p class="section-sub">Where would you like to make an impact? Select a region in Bangladesh.</p>
+    <div class="map-wrap">
+      <svg viewBox="0 0 320 250" width="100%" height="220">
+        <path d="M20 10 Q0 60 25 100 Q10 140 35 190 Q30 225 70 235 Q160 250 260 225 Q320 205 300 150
+                 Q315 100 280 60 Q250 20 190 30 Q120 5 20 10 Z" fill="#F5E8E5" stroke="#E8D5D1" stroke-width="1.5"/>
+        ${regionPins}
+      </svg>
+      <div class="map-caption">Numbers show children waiting for support</div>
+    </div>
+    <button class="btn btn-primary" onclick="go('choosePackage')">Continue</button>
+  </div>`;
+}
+
+function tplChoosePackage(){
+  const cards = PACKAGES.map(p=>{
+    const active = state.selectedPackage===p.id;
+    return `
+    <div class="pkg-card ${active?'active':''}" onclick="App.selectPackage('${p.id}')">
+      <div class="pkg-head">
+        <div class="pkg-icon">${p.icon}</div>
+        <div>
+          <div class="pkg-name">${p.name}</div>
+          <div class="pkg-sub">${p.sub}</div>
+        </div>
+      </div>
+      <div class="pkg-price">${p.price}</div>
+      <ul class="pkg-list">${p.items.map(i=>`<li>${i}</li>`).join('')}</ul>
+      <button class="pkg-select-btn">${active?'Selected ✓':'Select Package'}</button>
+    </div>`;
+  }).join('');
+
+  return `
+  <div class="topbar">
+    <div class="back" onclick="go('chooseCause')">←</div>
+    <div class="title">Choose Your Package</div>
+    <div class="spacer"></div>
+  </div>
+  <div class="screen-pad">
+    <p class="section-sub">Choose the level of support you would like to provide.</p>
+    ${cards}
+    <button class="btn btn-primary" ${state.selectedPackage?'':'disabled style="opacity:.4"'} onclick="go('childrenList')">Continue</button>
+  </div>`;
+}
+
+function tplChildrenList(){
+  const cards = CHILDREN.map(ch=>{
+    const sponsored = state.sponsoredIds.includes(ch.id);
+    return `
+    <div class="child-card">
+      <div class="avatar">${avatarSVG(ch.id)}</div>
+      <div class="child-info">
+        <div class="child-name-row"><span class="child-name">${ch.name}</span><span class="heart">${sponsored?'❤️':'♡'}</span></div>
+        <div class="child-meta">Age ${ch.age} years · ${ch.region} · Grade ${ch.grade}</div>
+        <div class="need-tags">${ch.needs.map(n=>`<span class="need-tag">${n}</span>`).join('')}</div>
+        <button class="sponsor-btn" ${sponsored?'style="background:#3FA75B"':''} onclick="App.chooseChild('${ch.id}')">
+          ${sponsored?'✓ Sponsored':'Sponsor '+ch.name}
+        </button>
+      </div>
+    </div>`;
+  }).join('');
+
+  return `
+  <div class="topbar">
+    <div class="title" style="margin-left:2px;">Children Waiting for Support</div>
+    <div class="icon-btn" onclick="alert('Filter by region, age or category — coming soon in this prototype.')">🔍</div>
+  </div>
+  <div class="screen-pad">
+    ${cards}
+    <div class="privacy-note">
+      <span>🛡️</span>
+      <span>We protect the privacy of all children. No last names, exact locations or photos are shown to ensure their safety.</span>
+    </div>
+  </div>`;
+}
+
+function tplSponsorConfirm(){
+  const ch = CHILDREN.find(c=>c.id===state.pendingChild);
+  const pkg = PACKAGES.find(p=>p.id===state.selectedPackage) || PACKAGES[0];
+  const methods = [
+    {id:'card', em:'💳', label:'Credit / Debit Card'},
+    {id:'paypal', em:'🅿️', label:'PayPal'},
+    {id:'bank', em:'🏦', label:'Bank Transfer'},
+  ];
+  return `
+  <div class="topbar">
+    <div class="back" onclick="go('childrenList')">←</div>
+    <div class="title">Confirm Sponsorship</div>
+    <div class="spacer"></div>
+  </div>
+  <div class="screen-pad">
+    <div class="confirm-card">
+      <div class="avatar">${avatarSVG(ch.id)}</div>
+      <div style="font-weight:800;font-size:15px;">${ch.name}, ${ch.age}</div>
+      <div style="font-size:11.5px;color:var(--text-muted);margin-bottom:14px;">${ch.region} · Grade ${ch.grade}</div>
+      <div class="pay-row"><span>Package</span><b>${pkg.name}</b></div>
+      <div class="pay-row"><span>Estimated cost</span><b>${pkg.price}</b></div>
+      <div class="pay-row" style="border-bottom:none;"><span>Billing</span><b>Monthly</b></div>
+    </div>
+    <div class="quote-label" style="margin-top:18px;">Payment Method</div>
+    <div class="pay-methods">
+      ${methods.map(m=>`
+        <div class="pay-method ${state.payMethod===m.id?'active':''}" onclick="App.setPayMethod('${m.id}')">
+          <span class="dot"></span><span>${m.em}</span><span>${m.label}</span>
+        </div>`).join('')}
+    </div>
+    <button class="btn btn-primary" onclick="App.confirmSponsorship()">Confirm Sponsorship</button>
+  </div>`;
+}
+
+function tplSuccess(){
+  const ch = CHILDREN.find(c=>c.id===state.activeDashChild);
+  return `
+  <div class="success-wrap">
+    <div style="position:relative;width:220px;height:76px;display:flex;align-items:center;justify-content:center;">
+      ${successIllustration()}
+      <div class="success-check">✓</div>
+    </div>
+    <div class="avatar" style="width:64px;height:64px;margin:16px auto 12px;">${avatarSVG(ch.id)}</div>
+    <h2>You're now sponsoring ${ch.name}!</h2>
+    <p>A confirmation has been sent to your email. You can track ${ch.name}'s progress anytime from your dashboard.</p>
+    <div class="impact-box">
+      <b>${ch.name}'s story:</b><br>${ch.bio}
+    </div>
+    <button class="btn btn-primary" onclick="App.goHome()">View ${ch.name}'s Profile</button>
+  </div>`;
+}
+
+function tplSponsoredChild(){
+  const ch = CHILDREN.find(c=>c.id===state.activeDashChild);
+  if(!ch){
+    return `
+    <div class="screen-pad" style="padding-top:50px;text-align:center;">
+      <div style="margin-bottom:14px;">${emptyStateIllustration()}</div>
+      <div style="font-weight:700;margin-bottom:6px;">You haven't sponsored a child yet</div>
+      <p class="section-sub">Browse children waiting for support and start your first sponsorship.</p>
+      <button class="btn btn-primary" onclick="go('childrenList')">Browse Children</button>
+    </div>`;
+  }
+  const ringColor = pct => `conic-gradient(var(--primary) ${pct*3.6}deg, #eee9e1 0deg)`;
+  const tabsHtml = ['Overview','Education','Well-being','Updates'].map(t=>
+    `<div class="tab ${state.dashTab===t?'active':''}" onclick="App.setDashTab('${t}')">${t}</div>`).join('');
+
+  let body = '';
+  if(state.dashTab==='Overview' || state.dashTab==='Education'){
+    body = `
+    <div class="screen-pad" style="padding-top:16px;">
+      <div class="quote-label">Academic Progress</div>
+      ${ch.subjects.map(s=>`
+        <div class="subject-row">
+          <div class="subject-name">${s.n}</div>
+          <div class="subject-bar"><div class="subject-bar-fill" style="width:${s.p}%"></div></div>
+          <div class="subject-grade">${s.g}</div>
+        </div>`).join('')}
+
+      <div class="stat-circles">
+        <div class="circle-stat">
+          <div class="ring" style="background:${ringColor(ch.attendance)}"><span style="background:#fff;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;">${ch.attendance}%</span></div>
+          <div class="ring-label">Attendance</div>
+        </div>
+        <div class="circle-stat">
+          <div class="ring" style="background:${ringColor(ch.progress)}"><span style="background:#fff;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;">${ch.progress}%</span></div>
+          <div class="ring-label">Progress</div>
+        </div>
+      </div>
+
+      <div class="quote-label">Teacher Feedback</div>
+      <div class="quote-box">${ch.feedback}</div>
+
+      <div class="quote-label">Achievements</div>
+      <div class="badge-row">
+        ${ch.achievements.map(a=>`<div class="ach-badge"><span class="em">${a.em}</span><span>${a.t}</span></div>`).join('')}
+      </div>
+    </div>`;
+  } else if(state.dashTab==='Well-being'){
+    body = `
+    <div class="screen-pad" style="padding-top:16px;">
+      <div class="quote-label">About ${ch.name}</div>
+      <div class="quote-box" style="font-style:normal;">${ch.bio}</div>
+      <div class="quote-label">Family Support</div>
+      <div class="impact-list">
+        <div class="impact-row"><span>🍽️</span> Regular nutrition support active</div>
+        <div class="impact-row"><span>🏥</span> Last health check-up: this term</div>
+        <div class="impact-row"><span>👨‍👩‍👧</span> Family enrolled in local partner programme</div>
+      </div>
+    </div>`;
+  } else {
+    body = `
+    <div class="screen-pad" style="padding-top:16px;">
+      <div class="quote-label">Latest Updates</div>
+      <div class="impact-list">
+        <div class="impact-row"><span>📚</span> New school materials delivered this month</div>
+        <div class="impact-row"><span>📈</span> ${ch.name} moved up to Grade ${ch.grade} this term</div>
+        <div class="impact-row"><span>✉️</span> A thank-you note from ${ch.name} is on its way</div>
+      </div>
+    </div>`;
+  }
+
+  return `
+  <div class="dash-header">
+    <div class="topbar" style="padding-left:0;padding-right:0;">
+      <div class="title" style="margin-left:2px;">My Sponsored Child</div>
+      <div class="icon-btn">🔔</div>
+    </div>
+    <div class="dash-child-row">
+      <div class="avatar">${avatarSVG(ch.id)}</div>
+      <div>
+        <div class="dash-child-name">${ch.name}</div>
+        <div class="dash-child-meta">Age ${ch.age} years · ${ch.region} · Grade ${ch.grade}</div>
+        <div class="badge-since">Sponsored since ${ch.since}</div>
+      </div>
+    </div>
+    <div class="tabs">${tabsHtml}</div>
+  </div>
+  ${body}`;
+}
+
+function tplDonations(){
+  const total = 375 + (state.history.length>5? (state.history.length-5)*25:0);
+  const rows = state.history.map(h=>`
+    <div class="hist-row">
+      <div class="hist-left">
+        <div class="hist-ic">${h.em}</div>
+        <div><div class="hist-date">${h.date}</div><div class="hist-method">${h.method}</div></div>
+      </div>
+      <div class="hist-amt">€${h.amt} ✓</div>
+    </div>`).join('');
+
+  return `
+  <div class="topbar">
+    <div class="title" style="margin-left:2px;">My Donations</div>
+    <div class="spacer"></div>
+  </div>
+  <div class="screen-pad">
+    <div class="total-card">
+      <div class="lbl">Total Donated</div>
+      <div class="amt">€${total}</div>
+      <div class="thanks">Thank you for making a difference!</div>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-box"><div class="lbl">Current Sponsorship</div><div class="val">${state.sponsoredIds.length? CHILDREN.find(c=>c.id===state.activeDashChild).name : '—'}</div></div>
+      <div class="stat-box"><div class="lbl">Monthly Contribution</div><div class="val">€25</div></div>
+      <div class="stat-box"><div class="lbl">Children Supported</div><div class="val">${Math.max(state.sponsoredIds.length,1)}</div></div>
+      <div class="stat-box"><div class="lbl">Years Supporting</div><div class="val">2</div></div>
+    </div>
+    <div class="quote-label">Donation History</div>
+    ${rows}
+    <div class="impact-list">
+      <div class="impact-row"><span>📘</span> 14 months of education funded</div>
+      <div class="impact-row"><span>🏫</span> 120 school days attended</div>
+      <div class="impact-row"><span>✏️</span> 6 sets of learning materials provided</div>
+      <div class="impact-row"><span>👪</span> 1 family supported</div>
+    </div>
+  </div>`;
+}
+
+function tplProfile(){
+  return `
+  <div class="profile-head">
+    <div class="profile-avatar">IK</div>
+    <h3>Isabell K.</h3>
+    <p>Donor since January 2024</p>
+  </div>
+  <div class="screen-pad">
+    <div class="menu-item" onclick="App.info('howItWorks','profile')"><div class="left"><span class="em">ℹ️</span>How EducAIDed Works</div><span class="chev">›</span></div>
+    <div class="menu-item" onclick="App.info('partners','profile')"><div class="left"><span class="em">🤝</span>Our Partners</div><span class="chev">›</span></div>
+    <div class="menu-item" onclick="App.info('transparency','profile')"><div class="left"><span class="em">📊</span>Transparency Report</div><span class="chev">›</span></div>
+    <div class="menu-item" onclick="App.info('privacy','profile')"><div class="left"><span class="em">🔒</span>Privacy & Child Safety</div><span class="chev">›</span></div>
+    <div class="menu-item" onclick="alert('This is a prototype — log out is disabled.')"><div class="left"><span class="em">🚪</span>Log Out</div><span class="chev">›</span></div>
+  </div>`;
+}
+
+function tplHowItWorks(){
+  const steps = [
+    {em:'💰', t:'Donor'}, {em:'📱', t:'App'}, {em:'🧒', t:'Child'},
+    {em:'🏫', t:'School'}, {em:'🎓', t:'Vocational Training'}, {em:'💼', t:'Independent Income'},
+  ];
+  return `
+  <div class="topbar">
+    <div class="back" onclick="go(state.infoFrom)">←</div>
+    <div class="title">How It Works</div>
+    <div class="spacer"></div>
+  </div>
+  <div class="screen-pad">
+    <p class="section-sub">Every donor funds the education of one specific child — and follows their journey from classroom to career.</p>
+    <div style="display:flex;flex-direction:column;align-items:center;padding:8px 0 6px;">
+      ${steps.map((s,i)=>`
+        <div class="flow-step">
+          <div class="flow-ic">${s.em}</div>
+          <div class="flow-label">${s.t}</div>
+        </div>
+        ${i<steps.length-1?'<div class="flow-arrow">↓</div>':''}
+      `).join('')}
+    </div>
+  </div>`;
+}
+
+function tplPartners(){
+  const groups = Object.entries(PARTNERS).map(([g,list])=>`
+    <div class="partner-group">
+      <h4>${g}</h4>
+      <div class="partner-chips">${list.map(n=>`<span class="partner-chip">${n}</span>`).join('')}</div>
+    </div>`).join('');
+  return `
+  <div class="topbar">
+    <div class="back" onclick="go(state.infoFrom)">←</div>
+    <div class="title">Our Partners</div>
+    <div class="spacer"></div>
+  </div>
+  <div class="screen-pad">
+    <p class="section-sub">EducAIDed works with corporate sponsors, foundations and local organisations on the ground in Bangladesh.</p>
+    ${groups}
+  </div>`;
+}
+
+function tplTransparency(){
+  const bar = FUND_ALLOCATION.map(f=>`<div style="width:${f.pct}%;background:${f.color}"></div>`).join('');
+  const legend = FUND_ALLOCATION.map(f=>`
+    <div class="fund-legend-row">
+      <div class="left"><span class="fund-dot" style="background:${f.color}"></span>${f.label}</div>
+      <b>${f.pct}%</b>
+    </div>`).join('');
+  return `
+  <div class="topbar">
+    <div class="back" onclick="go(state.infoFrom)">←</div>
+    <div class="title">Transparency</div>
+    <div class="spacer"></div>
+  </div>
+  <div class="screen-pad">
+    <p class="section-sub">EducAIDed is run mostly by volunteers, so overhead stays minimal and more of every donation reaches children directly.</p>
+    <div class="fund-bar">${bar}</div>
+    <div class="fund-legend">${legend}</div>
+  </div>`;
+}
+
+function tplPrivacy(){
+  const rows = [
+    {em:'🚫', t:'No photos of children are ever published in the app.'},
+    {em:'🙈', t:'No last names or exact locations are shown — only the region.'},
+    {em:'👩‍🏫', t:'All messages between donors and children are monitored and mediated by a teacher or local partner.'},
+    {em:'✅', t:'Every child profile is reviewed by our local partner before it goes live.'},
+    {em:'🔐', t:'Donor and child data is never sold or shared with third parties.'},
+  ];
+  return `
+  <div class="topbar">
+    <div class="back" onclick="go(state.infoFrom)">←</div>
+    <div class="title">Privacy & Child Safety</div>
+    <div class="spacer"></div>
+  </div>
+  <div class="screen-pad">
+    ${rows.map(r=>`<div class="priv-row"><span class="em">${r.em}</span><p>${r.t}</p></div>`).join('')}
+  </div>`;
+}
+
+/* ===================== ACTIONS ===================== */
+const App = {
+  startSponsoring(){ go('chooseCause'); },
+  selectRegion(id){ state.selectedRegion = id; render(); },
+  selectPackage(id){ state.selectedPackage = id; render(); },
+  chooseChild(id){ state.pendingChild = id; state.payMethod='card'; go('sponsorConfirm'); },
+  setPayMethod(id){ state.payMethod = id; render(); },
+  confirmSponsorship(){
+    const ch = CHILDREN.find(c=>c.id===state.pendingChild);
+    if(!state.sponsoredIds.includes(ch.id)) state.sponsoredIds.push(ch.id);
+    state.activeDashChild = ch.id;
+    state.dashTab = 'Overview';
+    const methodLabel = {card:'Credit Card', paypal:'PayPal', bank:'Bank Transfer'}[state.payMethod];
+    state.history.unshift({date:'Today', method:methodLabel, em: state.payMethod==='card'?'💳':(state.payMethod==='paypal'?'🅿️':'🏦'), amt:25});
+    go('success');
+  },
+  goHome(){ go('sponsoredChild'); },
+  setDashTab(t){ state.dashTab = t; render(); },
+  navTap(id){
+    if(id==='home') go('sponsoredChild');
+    else if(id==='children') go('childrenList');
+    else if(id==='donations') go('donations');
+    else if(id==='profile') go('profile');
+  },
+  info(page, from){ state.infoFrom = from; go(page); },
+  restart(){
+    state.screen='landing'; state.prevScreen='landing';
+    state.selectedRegion='dhaka';
+    state.selectedPackage=null; state.pendingChild=null; state.payMethod='card';
+    state.sponsoredIds=[]; state.history=[...BASE_HISTORY];
+    state.activeDashChild=null; state.dashTab='Overview'; state.infoFrom='profile';
+    render();
+  }
+};
+
+render();
+</script>
+</body>
+</html>
